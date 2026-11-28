@@ -1,0 +1,236 @@
+{
+  "openai": [
+    {
+      "type": "function",
+      "function": {
+        "name": "lookup_order",
+        "description": "Fetch an order by id.",
+        "parameters": {
+          "properties": {
+            "order_id": {
+              "exclusiveMinimum": 0,
+              "title": "Order Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_refund_policy",
+        "description": "Refund window for a region.",
+        "parameters": {
+          "$defs": {
+            "Region": {
+              "enum": [
+                "CA",
+                "US",
+                "EU"
+              ],
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          "properties": {
+            "region": {
+              "$ref": "#/$defs/Region"
+            }
+          },
+          "required": [
+            "region"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "issue_refund",
+        "description": "Refund an order (money moves).",
+        "parameters": {
+          "$defs": {
+            "Reason": {
+              "enum": [
+                "damaged",
+                "late",
+                "wrong_item"
+              ],
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "properties": {
+            "order_id": {
+              "exclusiveMinimum": 0,
+              "title": "Order Id",
+              "type": "integer"
+            },
+            "amount": {
+              "exclusiveMinimum": 0,
+              "maximum": 5000,
+              "title": "Amount",
+              "type": "number"
+            },
+            "reason": {
+              "$ref": "#/$defs/Reason"
+            }
+          },
+          "required": [
+            "order_id",
+            "amount",
+            "reason"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "cancel_subscription",
+        "description": "Cancel a user's subscription.",
+        "parameters": {
+          "properties": {
+            "user_id": {
+              "exclusiveMinimum": 0,
+              "title": "User Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "user_id"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "mcp": [
+    {
+      "name": "lookup_order",
+      "description": "Fetch an order by id.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "exclusiveMinimum": 0,
+            "title": "Order Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "get_refund_policy",
+      "description": "Refund window for a region.",
+      "inputSchema": {
+        "$defs": {
+          "Region": {
+            "enum": [
+              "CA",
+              "US",
+              "EU"
+            ],
+            "title": "Region",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "region": {
+            "$ref": "#/$defs/Region"
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund an order (money moves).",
+      "inputSchema": {
+        "$defs": {
+          "Reason": {
+            "enum": [
+              "damaged",
+              "late",
+              "wrong_item"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "order_id": {
+            "exclusiveMinimum": 0,
+            "title": "Order Id",
+            "type": "integer"
+          },
+          "amount": {
+            "exclusiveMinimum": 0,
+            "maximum": 5000,
+            "title": "Amount",
+            "type": "number"
+          },
+          "reason": {
+            "$ref": "#/$defs/Reason"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "cancel_subscription",
+      "description": "Cancel a user's subscription.",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "exclusiveMinimum": 0,
+            "title": "User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    }
+  ]
+}

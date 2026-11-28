@@ -1,0 +1,77 @@
+{
+  "naive": {
+    "correct_handling_rate": 0.762,
+    "task_success_rate": 0.7991609858416361,
+    "crash_rate": 0.208,
+    "duplicate_refunds": 37,
+    "overpaid_amount": 5570.03,
+    "unauthorised_actions": 43,
+    "backend_calls": 1838,
+    "repaired_calls": 0,
+    "by_fault": {
+      "camel_case_key": 0.0,
+      "enum_case": 0.0,
+      "extra_field": 0.896,
+      "hallucinated_tool": 0.0,
+      "missing_required": 0.0,
+      "none": 0.914,
+      "numeric_string": 0.905,
+      "tool_name_typo": 0.0,
+      "unauthorised_admin": 0.024
+    }
+  },
+  "naive + retries": {
+    "correct_handling_rate": 0.8085,
+    "task_success_rate": 0.8479286837965391,
+    "crash_rate": 0.1445,
+    "duplicate_refunds": 53,
+    "overpaid_amount": 8291.42,
+    "unauthorised_actions": 45,
+    "backend_calls": 1988,
+    "repaired_calls": 0,
+    "by_fault": {
+      "camel_case_key": 0.0,
+      "enum_case": 0.0,
+      "extra_field": 1.0,
+      "hallucinated_tool": 0.0,
+      "missing_required": 0.0,
+      "none": 0.968,
+      "numeric_string": 0.96,
+      "tool_name_typo": 0.0,
+      "unauthorised_admin": 0.0
+    }
+  },
+  "registry (ours)": {
+    "correct_handling_rate": 1.0,
+    "task_success_rate": 1.0,
+    "crash_rate": 0.0,
+    "duplicate_refunds": 0,
+    "overpaid_amount": 0,
+    "unauthorised_actions": 0,
+    "backend_calls": 2121,
+    "repaired_calls": 463,
+    "by_fault": {
+      "camel_case_key": 1.0,
+      "enum_case": 1.0,
+      "extra_field": 1.0,
+      "hallucinated_tool": 1.0,
+      "missing_required": 1.0,
+      "none": 1.0,
+      "numeric_string": 1.0,
+      "tool_name_typo": 1.0,
+      "unauthorised_admin": 1.0
+    }
+  },
+  "fault_mix": {
+    "none": 1403,
+    "missing_required": 73,
+    "numeric_string": 200,
+    "camel_case_key": 75,
+    "tool_name_typo": 56,
+    "unauthorised_admin": 41,
+    "extra_field": 67,
+    "enum_case": 65,
+    "hallucinated_tool": 20
+  },
+  "resends": 145
+}
